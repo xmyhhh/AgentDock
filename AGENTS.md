@@ -1,9 +1,6 @@
-# AgentDock 协作约定
+# AgentDock 开发约定
 
-AgentDock 的目的就是让多个 agent 协作时不互相覆盖。进入代码修改前，先调用 MCP 工具 `board_status` 或 `board_check`，再用 `board_claim` 登记要修改的项目路径。
-
-- claim 被占用时不要强行覆盖；读取冲突记录，改做未占用的子路径，或用 `board_message` 联系持有者。
-- 长任务每隔一段时间调用 `board_heartbeat`，否则 48 小时后租约会自动失效。
-- 完成后先用 `board_message` 发送必要的交接信息，再调用 `board_release`。
-- 消息只保留 48 小时；需要长期保留的内容写入项目文档或代码注释。
-- `area` 使用项目内相对路径，例如 `internal/board`、`cmd/agentdock`。父路径和子路径会互相冲突。
+- 只用 Go 标准库，保持单二进制、零常驻服务；新增依赖前先说明必要性。
+- 文件锁和原子替换是核心不变量。改动读写路径必须通过并发测试：`go test ./...`。
+- 新增或修改 MCP 工具时，同步更新 README 的工具表和输入限制。
+- 发布前至少交叉编译 `linux/amd64`、`darwin/arm64`、`windows/amd64`。

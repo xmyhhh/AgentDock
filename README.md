@@ -36,7 +36,7 @@ agentdock --root /work/my-project
 agentdock --file /work/my-project/.agents/board.json
 ```
 
-如果使用 ZeroIV 现有的 `.agents/board.json`，AgentDock 会复用 `.agents/board.lock`，并在 Windows 上使用与旧 PowerShell 脚本相同的独占打开语义，因此新旧两种入口同时操作也是互斥的。旧记录首次被读取时会自动获得 48 小时租约。
+AgentDock 直接复用项目现有的 `.agents/board.json` 和 `.agents/board.lock`。旧记录首次被读取时会自动获得 48 小时租约；没有过期字段的条目也会在加载时补上。
 
 ## MCP 配置
 

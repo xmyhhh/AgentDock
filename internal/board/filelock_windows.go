@@ -7,10 +7,9 @@ import (
 	"syscall"
 )
 
-// Windows locking uses an exclusive open (share mode 0), the same mechanism
-// as the legacy PowerShell board script (FileShare.None). It keeps old and
-// new entry points mutually exclusive, and the OS releases the handle when
-// the process exits.
+// Windows locking uses an exclusive open (share mode 0), the same semantics
+// as .NET FileShare.None. It keeps independent processes mutually exclusive,
+// and the OS releases the handle when the process exits.
 const errorSharingViolation syscall.Errno = 32
 
 func openLock(path string) (*os.File, error) {
