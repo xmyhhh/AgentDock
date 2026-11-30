@@ -15,7 +15,48 @@ AgentDock 是一个跨平台、单二进制的 MCP 协作看板。它把多个 a
 - 消息默认保存 48 小时，每次读取或写入都会自动删除过期消息，也可以调用 `board_prune` 立即清理。
 - 工具返回紧凑 JSON，并支持按区域过滤，尽量减少 agent 的上下文 token。
 
-## 构建
+## 预编译安装
+
+支持 Linux、macOS（Intel 与 Apple Silicon）和 Windows（x64 与 ARM64）。发布包是单个静态二进制，不需要 Go 或 Node.js。
+
+macOS / Linux：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/xmyhhh/AgentDock/main/install.sh | sh
+```
+
+Windows PowerShell：
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/xmyhhh/AgentDock/main/install.ps1 | iex"
+```
+
+脚本会下载对应平台的发布包、校验 `SHA256SUMS`、安装到 `~/.local/bin`（Windows 为 `%LOCALAPPDATA%\AgentDock`）并加入 PATH。macOS 上会自动清除隔离标记。也可以从 [Releases](https://github.com/xmyhhh/AgentDock/releases) 直接下载：
+
+| 平台 | 文件 |
+| --- | --- |
+| Linux x64 / ARM64 | `agentdock_linux_amd64`、`agentdock_linux_arm64` |
+| macOS Intel / Apple Silicon | `agentdock_darwin_amd64`、`agentdock_darwin_arm64` |
+| Windows x64 / ARM64 | `agentdock_windows_amd64.exe`、`agentdock_windows_arm64.exe` |
+
+手动下载 macOS 版本后如果被 Gatekeeper 拦截，执行：
+
+```sh
+chmod +x agentdock_darwin_arm64
+xattr -d com.apple.quarantine agentdock_darwin_arm64
+```
+
+本地重新构建全部平台：
+
+```sh
+./scripts/build-release.sh
+```
+
+```powershell
+.\scripts\build-release.ps1
+```
+
+## 从源码构建
 
 ```sh
 go test ./...
