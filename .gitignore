@@ -1,0 +1,7 @@
+/agentdock
+/agentdock.exe
+/agentdock.exe~
+/dist/
+*.tmp
+.agents/board.json
+.agents/board.lock
