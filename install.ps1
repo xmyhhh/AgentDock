@@ -31,7 +31,7 @@ Invoke-WebRequest $url -OutFile $target
 
 try {
     $sums = (Invoke-WebRequest "https://github.com/$repo/releases/download/$Version/SHA256SUMS").Content
-    $line = ($sums -split "`n") | Where-Object { $_ -match "^[0-9a-f]+  agentdock_windows_$arch.exe$" } | Select-Object -First 1
+    $line = ($sums -split "`n") | Where-Object { $_ -match "^[0-9a-f]+  agentdock_windows_${arch}.exe$" } | Select-Object -First 1
     if ($line) {
         $expected = ($line -split '  ')[0]
         $actual = (Get-FileHash $target -Algorithm SHA256).Hash.ToLower()
@@ -51,4 +51,4 @@ if (($userPath -split ';') -notcontains $Dir) {
 Write-Host ""
 Write-Host "installed: $target"
 Write-Host 'OpenCode MCP config (opencode.json / V1):'
-Write-Host ('  "agentdock": {{ "type": "local", "command": ["{0}"], "enabled": true }}' -f ($target -replace '\', '\\'))
+Write-Host ('  "agentdock": {{ "type": "local", "command": ["{0}"], "enabled": true }}' -f $target.Replace('\', '\\'))
