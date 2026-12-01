@@ -15,7 +15,7 @@ import (
 
 const (
 	ServerName    = "agentdock"
-	ServerVersion = "0.1.0"
+	ServerVersion = "0.2.0"
 	Protocol      = "2025-03-26"
 )
 
@@ -109,7 +109,7 @@ func (s *Server) handle(req request) (response, bool) {
 				"resources": map[string]any{"subscribe": false, "listChanged": false},
 			},
 			"serverInfo":   map[string]any{"name": ServerName, "version": ServerVersion},
-			"instructions": "Claim an area before editing. Overlapping claims are rejected. The OpenCode session id is used as the agent id when available. Heartbeat keeps a 48h lease alive; messages expire after 48h.",
+			"instructions": "Claim an area before editing. Overlapping claims are rejected. The OpenCode session id is used as the agent id when available. Heartbeat keeps a 48h lease alive; messages expire after 48h. If the client can keep a shell command open, use `agentdock wait --after <nextAfter>` to receive messages without model polling.",
 		}
 	case "notifications/initialized", "notifications/cancelled":
 		return response{}, false

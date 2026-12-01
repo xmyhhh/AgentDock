@@ -141,6 +141,22 @@ func (s *Store) Snapshot() (Board, error) {
 	return b, nil
 }
 
+// View reads the board under the same lock writers use, without pruning or
+// rewriting it. Callers that only inspect state use this so frequent polling
+// does not turn every read into a write.
+func (s *Store) View() (Board, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	unlock, err := s.acquireLock()
+	if err != nil {
+		return Board{}, err
+	}
+	defer unlock()
+
+	return s.load()
+}
+
 func (s *Store) Claim(input ClaimInput) (Entry, error) {
 	input.Agent = strings.TrimSpace(input.Agent)
 	input.Area = cleanArea(input.Area)
